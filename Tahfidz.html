@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setoran Tahfidz - Imam Syafi'i Sumbawa</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f0f4f1;padding-bottom:30px}
+.header{background:#0b5e2e;color:#fff;padding:18px 16px;text-align:center}
+.header img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.header h1{font-size:20px;margin:8px 0 2px}
+.header p{font-size:13px;opacity:.9;margin:0}
+.card{background:#fff;margin:14px 16px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+label{font-weight:bold;font-size:13px;display:block;margin:14px 0 6px;color:#333}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fafafa}
+textarea{height:70px}
+.nilai{display:flex;gap:8px}
+.nilai button{flex:1;padding:12px;border:1px solid #ddd;background:#fff;border-radius:10px;font-weight:bold}
+.nilai button.active{background:#0b5e2e;color:#fff;border-color:#0b5e2e}
+.btn{background:#25D366;color:#fff;border:0;width:100%;padding:16px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:18px}
+.back{display:block;text-align:center;margin:16px;color:#0b5e2e;text-decoration:none;font-weight:bold}
+.info{background:#e8f3ec;padding:12px;border-radius:10px;font-size:13px;line-height:1.5;color:#0b5e2e}
+</style>
+</head>
+<body>
+<div class="header">
+<img src="https://raw.githubusercontent.com/salafysumbawa/Ponpes-Imam-Syafii-Sumbawa/main/IMG-20261227-WA2750.jpg">
+<h1>Setoran Tahfidz</h1>
+<p>Pondok Pesantren Imam Syafi'i Sumbawa</p>
+</div>
+
+<div class="card">
+<div class="info">📖 Ustadz Musyrif isi form ini setiap santri selesai setoran. Data akan terkirim ke WA Pondok.</div>
+
+<label>Nama Musyrif / Ustadz</label>
+<input id="musyrif" placeholder="Contoh: Ustadz Ahmad">
+
+<label>Nama Santri</label>
+<input id="santri" placeholder="Contoh: Ahmad Fauzi">
+
+<label>Halaqoh / Kelas</label>
+<select id="halaqoh">
+<option>Halaqoh 1 - Ustadz Ahmad</option>
+<option>Halaqoh 2 - Ustadz Yusuf</option>
+<option>Halaqoh 3 - Ustadz Abdillah</option>
+<option>Halaqoh Putri 1</option>
+<option>Halaqoh Putri 2</option>
+</select>
+
+<label>Surat yang Disetorkan</label>
+<input id="surat" placeholder="Contoh: Al-Mulk">
+
+<label>Ayat Dari - Sampai</label>
+<div style="display:flex;gap:8px"><input id="dari" type="number" placeholder="Dari ayat 1"><input id="sampai" type="number" placeholder="Sampai ayat 5"></div>
+
+<label>Jenis Setoran</label>
+<select id="jenis"><option>Setoran Baru (Ziyadah)</option><option>Muroja'ah / Pengulangan</option><option>Tasmi' / Ujian</option></select>
+
+<label>Nilai Setoran</label>
+<div class="nilai" id="nilaiGroup">
+<button type="button" onclick="pilihNilai(this,'Lancar ⭐⭐⭐')">Lancar</button>
+<button type="button" onclick="pilihNilai(this,'Kurang Lancar ⭐⭐')">Kurang Lancar</button>
+<button type="button" onclick="pilihNilai(this,'Tidak Lancar ⭐')">Tidak Lancar</button>
+</div>
+
+<label>Catatan Ustadz</label>
+<textarea id="catatan" placeholder="Contoh: Tajwid di ayat 3 masih kurang, perlu diulang besok"></textarea>
+
+<label>Target Besok</label>
+<input id="target" placeholder="Contoh: Al-Mulk ayat 6-10">
+
+<button class="btn" onclick="kirim()">✅ SIMPAN & KIRIM KE WA PONDOK</button>
+</div>
+<a class="back" href="pondok.html">← Kembali ke Beranda Pondok</a>
+
+<script>
+let nilaiPilih="Lancar ⭐⭐⭐";
+function pilihNilai(el,val){ nilaiPilih=val; document.querySelectorAll('.nilai button').forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+function kirim(){
+  const m=document.getElementById('musyrif').value;
+  const s=document.getElementById('santri').value;
+  const h=document.getElementById('halaqoh').value;
+  const surat=document.getElementById('surat').value;
+  const dari=document.getElementById('dari').value;
+  const sampai=document.getElementById('sampai').value;
+  const jenis=document.getElementById('jenis').value;
+  const catatan=document.getElementById('catatan').value;
+  const target=document.getElementById('target').value;
+  if(!s||!surat){ alert('Isi dulu Nama Santri & Suratnya, Ustadz'); return; }
+  const pesan="*SETORAN TAHFIDZ*%0A%0A*Santri:* "+s+"%0A*Halaqoh:* "+h+"%0A*Musyrif:* "+m+"%0A*Setoran:* "+surat+" ayat "+dari+" - "+sampai+"%0A*Jenis:* "+jenis+"%0A*Nilai:* "+nilaiPilih+"%0A*Catatan:* "+catatan+"%0A*Target Besok:* "+target+"%0A%0A_Dikirim dari Aplikasi Tahfidz Imam Syafi'i_";
+  window.open('https://wa.me/6285237323753?text='+pesan,'_blank');
+  alert('Berhasil, Ustadz! Laporan sudah siap dikirim ke WA.');
+}
+</script>
+</body>
+</html>
